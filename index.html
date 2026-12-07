@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Ahmed Fathi – Machine Learning &amp; Data Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--ink:#0f1a2e;--muted:#566176;--line:#d5dbe5;--accent:#1f4fd8;--accent-ink:#fff;--c1:#1f4fd8;--c2:#e0623a;--c3:#17936b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--surface:#151e33;--ink:#eaeef7;--muted:#9aa6bd;--line:#26314b;--accent:#6c8cff;--accent-ink:#0d1424;--c1:#6c8cff;--c2:#ff8a62;--c3:#3fd0a0}}
+:root[data-theme="dark"]{--bg:#0d1424;--surface:#151e33;--ink:#eaeef7;--muted:#9aa6bd;--line:#26314b;--accent:#6c8cff;--accent-ink:#0d1424;--c1:#6c8cff;--c2:#ff8a62;--c3:#3fd0a0}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+.nav b{font:800 18px "Bricolage Grotesque",sans-serif}
+.nav nav{display:flex;gap:20px;font-size:15px;overflow-x:auto}
+.nav nav a{text-decoration:none;color:var(--muted);white-space:nowrap}
+.nav nav a:hover{color:var(--ink)}
+.hero{padding:72px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,66px);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--muted);max-width:50ch;margin:22px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plot{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px}
+.plot svg{display:block;width:100%;height:auto}
+.plot figcaption{font-size:13px;color:var(--muted);padding:6px 6px 0}
+.plot circle{opacity:0;animation:pop .5s forwards}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:.85;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.plot circle{animation:none;opacity:.85}html{scroll-behavior:auto}}
+section{padding:64px 0;border-top:1px solid var(--line)}
+section>.wrap>h2{font-size:clamp(28px,4vw,40px);font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:inherit;font-size:15px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.proj h3{font-size:20px;font-weight:700}
+.proj p{margin:0;font-size:15.5px;color:var(--muted)}
+.proj .kind{font-size:13px;font-weight:500;color:var(--k)}
+.proj .stack{margin-top:auto;padding-top:6px;font-size:13.5px}
+.proj .stat{font:700 15px "Bricolage Grotesque",sans-serif;color:var(--k)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 30px 20px}
+.tl li::before{content:"";position:absolute;left:-30px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl h3{font-size:20px;font-weight:700}
+.tl .meta{color:var(--muted);font-size:15px;margin:2px 0 8px}
+.tl ul{margin:0;padding-left:18px;color:var(--ink);font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+.cols h3{font-size:20px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:15px}
+.plain{margin:0;padding-left:18px}.plain li{margin-bottom:6px}
+.contact a.big{font:700 clamp(22px,4vw,36px) "Bricolage Grotesque",sans-serif;text-decoration:none;border-bottom:3px solid var(--accent);word-break:break-all}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer button{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline}
+@media (max-width:760px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:44px}.nav nav{gap:14px}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap"><b>Mohamed Fathi</b>
+<nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></div></header>
+
+<main>
+<div class="hero"><div class="wrap grid">
+<div>
+<h1>I build machine learning models and make sense of data.</h1>
+<p class="lead">Hi, I’m Mohamed Ahmed Fathi, a Computer Science graduate (AI department) from Galala University, based in Ismailia, Egypt. I’ve completed internships in AI and machine learning and built 13 projects, from disease prediction to Power BI dashboards.</p>
+<div class="btns"><a class="btn primary" href="#projects">See my projects</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<figure class="plot" style="margin:0"><svg id="scatter" viewBox="0 0 360 300" role="img" aria-label="Scatter plot of three clusters of data points"></svg>
+<figcaption>Customer segmentation, one of my ML internship projects, in miniature.</figcaption></figure>
+</div></div>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Machine learning, data analysis and software projects from university and internships.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Filter projects"></div>
+<div class="projects" id="grid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2>
+<p class="sub">Internships and freelance work, newest first.</p>
+<ul class="tl">
+<li><h3>Machine Learning Intern, ELEVVO</h3><div class="meta">August 2025 · Online</div>
+<ul><li>Built ML projects end to end: Student Score Prediction, Customer Segmentation and Forest Cover Type Classification.</li></ul></li>
+<li><h3>Freelance Document Formatter, Self-employed</h3><div class="meta">February 2025</div>
+<ul><li>Reformatted PDF documents into print-ready paper forms with clean alignment and spacing.</li><li>Adjusted layouts so forms are easy to fill in by hand.</li><li>Worked with clients to understand their requirements and delivered on deadline.</li></ul></li>
+<li><h3>Arabic Voice Recording, Upwork</h3><div class="meta">Freelance · Online</div>
+<ul><li>Recorded speech as a fluent Arabic (AE) speaker.</li></ul></li>
+<li><h3>AI Intern, CodSoft</h3><div class="meta">October – November 2023 · Online, West Bengal</div>
+<ul><li>Built AI projects: Tic-Tac-Toe, a chatbot and an image caption generator.</li></ul></li>
+<li><h3>Machine Learning Intern, CodSoft</h3><div class="meta">August – September 2023 · Online, West Bengal</div>
+<ul><li>Built ML projects: credit card fraud detection, SMS spam detection and customer churn prediction.</li></ul></li>
+<li><h3>Sports Committee Member, Hotspot Runners Marathon</h3><div class="meta">November 2022 · Galala University</div>
+<ul><li>Planned and organized the running paths for the Galala Marathon.</li></ul></li>
+</ul>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills and education</h2>
+<p class="sub">&nbsp;</p>
+<div class="cols">
+<div><h3>Technical</h3><ul class="chips"><li>Python</li><li>C++</li><li>HTML</li><li>SQL</li><li>Excel</li><li>Power BI</li><li>pandas</li><li>matplotlib</li><li>seaborn</li><li>XGBoost</li><li>OR-Tools</li><li>Data analysis</li><li>Machine learning</li><li>Deep learning</li></ul></div>
+<div><h3>Working style</h3><ul class="chips"><li>Analytical thinking</li><li>Time management</li><li>Team management</li><li>Collaboration</li><li>Learning agility</li></ul>
+<h3 style="margin-top:22px">Languages</h3><ul class="chips"><li>Arabic</li><li>English</li></ul></div>
+<div><h3>Education</h3><ul class="plain"><li><b>B.Sc. Computer Science, AI department</b><br>Galala University · 2021 – 2025</li><li><b>Emirates High School</b><br>Al Manara Private School, Abu Dhabi · 2018 – 2021 · Student Council member</li></ul></div>
+<div><h3>Certifications</h3><ul class="plain"><li>Huawei HCIA-AI Learning Course · Dec 2022</li><li>CodSoft Machine Learning internship · Aug 2023</li><li>CodSoft AI internship · Nov 2023</li><li>Berlitz English, Level 7 (CEF B1.3) · Feb 2024</li><li>Sports Committee, Students Activities · Nov 2022</li></ul></div>
+</div></div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2>Contact</h2>
+<p class="sub">Open to internships, junior roles and freelance projects in machine learning and data analysis.</p>
+<p><a class="big" href="mailto:Mohamed.Amer@gu.edu.eg">Mohamed.Amer@gu.edu.eg</a></p>
+<div class="btns" style="margin-top:24px">
+<a class="btn" href="https://github.com/Fathi-Mahamed" target="_blank" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/mohamed-ahmed-fathi-6302a7332" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Mohamed Ahmed Fathi</span><button id="theme" type="button">Switch theme</button></div></footer>
+
+<script>
+var P=[
+["Chronic kidney disease prediction","ml","Machine learning","Uses XGBoost on health records to find the factors linked to chronic kidney disease and flag high-risk patients early.","98% accuracy","Python, XGBoost"],
+["Medical image classification","ml","Deep learning","A convolutional neural network trained on diverse medical image datasets, with preprocessing to improve accuracy.","","Python, CNN"],
+["Student dropout prediction","ml","Machine learning","Models that predict dropout early and show institutions which factors drive attrition, built on a cleaned dataset from a real university.","","Python, scikit-learn"],
+["Airport taxi optimization","ml","Optimization","An Integer Linear Programming model that routes aircraft between runways and terminals to cut taxi distance, fuel use and delays.","Optimal taxi distance: 211.0","Python, OR-Tools, CBC, pandas"],
+["Galala University analytics dashboard","da","Data analysis","An interactive Power BI dashboard with DAX measures, slicers and drill-through, plus enrollment forecasting and student segmentation using Azure ML.","","Power BI, DAX, Azure ML, Python"],
+["Olist e-commerce analysis","da","Data analysis","Exploratory analysis of sales, customers, order status, product categories and reviews to inform business strategy.","","pandas, matplotlib, seaborn"],
+["FIFA dataset analysis","da","Data analysis","Exploration of player attributes, nationalities, clubs and market values to understand skill and transfer market patterns.","","pandas, matplotlib, seaborn"],
+["Worldwide COVID-19 analysis","da","Data analysis","Trends in infection, recovery and death rates across countries over time.","","pandas, matplotlib, seaborn"],
+["Movie dataset analysis","da","Data analysis","Genre, rating, revenue and release-date patterns that help explain what makes a movie successful.","","pandas, matplotlib, seaborn"],
+["Pharmacy information system","sw","Software","Inventory management, prescription tracking and patient records, with real-time stock tracking, automated prescription filling and drug-drug interaction checks.","","Databases, UI design"],
+["System monitoring tool","sw","Software","A system manager that tracks processes, monitors performance, controls startup applications and manages user accounts.","","System programming"],
+["ATM machine system","sw","Software","A C++ ATM with balance inquiry, withdrawal, deposit and transfers, plus user authentication, error handling and a live transaction log.","","C++"],
+["Simple book manager","sw","Software","A menu-driven C++ app to add, update and delete books, built with classes, data structures and file handling.","","C++"]];
+var T=[["all","All"],["ml","Machine learning"],["da","Data analysis"],["sw","Software"]];
+var COL={ml:"var(--c1)",da:"var(--c3)",sw:"var(--c2)"};
+var cur="all",grid=document.getElementById("grid"),tabs=document.getElementById("tabs");
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function render(){
+ tabs.innerHTML=T.map(function(t){return '<button type="button" data-k="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+'</button>'}).join("");
+ grid.innerHTML=P.filter(function(p){return cur==="all"||p[1]===cur}).map(function(p){
+  return '<article class="proj" style="--k:'+COL[p[1]]+'"><span class="kind">'+p[2]+'</span><h3>'+esc(p[0])+'</h3><p>'+esc(p[3])+'</p>'+(p[4]?'<span class="stat">'+esc(p[4])+'</span>':'')+'<span class="stack">'+esc(p[5])+'</span></article>'}).join("");
+}
+tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(b){cur=b.dataset.k;render();tabs.querySelector('[data-k="'+cur+'"]').focus()}});
+render();
+// hero scatter: three clusters
+(function(){var s=document.getElementById("scatter"),n="http://www.w3.org/2000/svg",seed=7;
+function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function g(){return (r()+r()+r()+r()-2)*1.7}
+var cl=[[100,200,"var(--c1)"],[250,90,"var(--c2)"],[255,215,"var(--c3)"]],i=0;
+var ax=document.createElementNS(n,"path");ax.setAttribute("d","M24 12V276H348");ax.setAttribute("fill","none");ax.setAttribute("stroke","var(--line)");ax.setAttribute("stroke-width","2");s.appendChild(ax);
+cl.forEach(function(c){for(var k=0;k<34;k++){var e=document.createElementNS(n,"circle");
+ e.setAttribute("cx",(c[0]+g()*34).toFixed(1));e.setAttribute("cy",(c[1]+g()*30).toFixed(1));e.setAttribute("r","6");e.setAttribute("fill",c[2]);
+ e.style.animationDelay=(i++*18)+"ms";e.style.transformOrigin="center";e.style.transformBox="fill-box";s.appendChild(e)}});
+})();
+// theme toggle
+(function(){var b=document.getElementById("theme"),R=document.documentElement;
+b.addEventListener("click",function(){var d=R.getAttribute("data-theme");
+ var dark=d?d==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+ R.setAttribute("data-theme",dark?"light":"dark")})})();
+</script>
+</body>
+</html>
