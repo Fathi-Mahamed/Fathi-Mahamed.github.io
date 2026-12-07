@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mohamed Ahmed Fathi – Machine Learning &amp; Data Analysis</title>
+<title>Mohamed Ahmed Fathi – AI &amp; Machine Learning | Data Science | Data Analytics</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -84,17 +84,28 @@ html[dir="rtl"] .tl li::before{left:auto;right:-30px}
 html[dir="rtl"] .tl ul,html[dir="rtl"] .plain{padding-left:0;padding-right:18px}
 .contact a.big{display:inline-block}
 html[dir="rtl"] .stack{display:block;text-align:right}
+.role{font-weight:500;color:var(--accent);margin:16px 0 0;max-width:50ch}
+.aboutgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;margin-top:28px}
+.prose p{margin:0 0 16px;max-width:62ch}
+.prose .tag{font:700 22px/1.3 "Bricolage Grotesque",sans-serif;margin-top:24px;color:var(--accent)}
+.aboutgrid h3{font-size:20px;margin-bottom:12px}
+.dom{margin:0}.dom dt{font-weight:500}.dom dd{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+html[dir="rtl"] .prose .tag{font-family:"IBM Plex Sans Arabic",sans-serif}
+@media (max-width:760px){.aboutgrid{grid-template-columns:1fr;gap:32px}}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap"><b data-t="brand"></b>
-<nav aria-label="Sections"><a href="#projects" data-t="n1"></a><a href="#experience" data-t="n2"></a><a href="#skills" data-t="n3"></a><a href="#contact" data-t="n4"></a><button id="lang" type="button" class="langbtn"></button></nav></div></header>
+<nav aria-label="Sections"><a href="#about" data-t="n0"></a><a href="#projects" data-t="n1"></a><a href="#experience" data-t="n2"></a><a href="#skills" data-t="n3"></a><a href="#contact" data-t="n4"></a><button id="lang" type="button" class="langbtn"></button></nav></div></header>
 <main>
 <div class="hero"><div class="wrap grid">
-<div><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p>
+<div><h1 data-t="h1"></h1><p class="role" data-t="role"></p><p class="lead" data-t="lead"></p>
 <div class="btns"><a class="btn primary" href="#projects" data-t="b1"></a><a class="btn" href="#contact" data-t="b2"></a></div></div>
 <figure class="plot" style="margin:0"><svg id="scatter" viewBox="0 0 360 300" role="img" aria-label="Scatter plot"></svg><figcaption data-t="cap"></figcaption></figure>
 </div></div>
+<section id="about"><div class="wrap"><h2 data-t="n0"></h2>
+<div class="aboutgrid"><div class="prose"><p data-t="a1"></p><p data-t="a2"></p><p data-t="a3"></p><p class="tag" data-t="tag"></p></div>
+<div><h3 data-t="h_dom"></h3><dl class="dom" id="dom"></dl><h3 style="margin-top:26px" data-t="h_int"></h3><ul class="chips" id="ints"></ul></div></div></div></section>
 <section id="projects"><div class="wrap"><h2 data-t="n1"></h2><p class="sub" data-t="ps"></p>
 <div class="tabs" id="tabs" role="group"></div><div class="projects" id="grid"></div></div></section>
 <section id="experience"><div class="wrap"><h2 data-t="n2"></h2><p class="sub" data-t="es"></p><ul class="tl" id="exp"></ul></div></section>
@@ -113,6 +124,13 @@ html[dir="rtl"] .stack{display:block;text-align:right}
 <footer><div class="wrap"><span data-t="copy"></span><button id="theme" type="button" data-t="theme"></button></div></footer>
 <script>
 var S={
+n0:["About","نبذة عني"],
+role:["Computer Science Graduate | AI & Machine Learning Enthusiast | Data Analyst","خريج علوم الحاسب | شغوف بالذكاء الاصطناعي وتعلّم الآلة | محلل بيانات"],
+a1:["I’m a Computer Science graduate from Galala University, specializing in Artificial Intelligence. I’m passionate about problem-solving and turning complex data into meaningful insights and intelligent solutions.","أنا خريج علوم الحاسب من جامعة الجلالة، متخصص في الذكاء الاصطناعي. أحب حل المشكلات وتحويل البيانات المعقدة إلى رؤى مفيدة وحلول ذكية."],
+a2:["My work focuses on Machine Learning, Deep Learning and Data Analysis. I’ve built predictive models, trained convolutional neural networks for medical image classification, and used Pandas, Matplotlib, Seaborn and Power BI to find insights and communicate them clearly. I’ve also built software in C++, worked with databases, and applied Integer Linear Programming to operational problems.","يتركز عملي على تعلّم الآلة والتعلّم العميق وتحليل البيانات. بنيت نماذج تنبؤية، ودرّبت شبكات عصبية التفافية لتصنيف الصور الطبية، واستخدمت Pandas وMatplotlib وSeaborn وPower BI لاستخراج الرؤى وعرضها بوضوح. كما طوّرت برمجيات بلغة C++، وعملت مع قواعد البيانات، وطبّقت البرمجة الخطية الصحيحة على مشكلات تشغيلية."],
+a3:["I learn by building: I apply what I study to real datasets and real problems, and I value analytical thinking, collaboration, adaptability and continuous improvement. My goal is to keep growing, contribute to innovative projects, and build intelligent solutions that create real value with data and AI.","أتعلّم بالتطبيق: أطبّق ما أدرسه على بيانات ومشكلات حقيقية، وأقدّر التفكير التحليلي والتعاون والمرونة والتحسين المستمر. هدفي أن أواصل النمو، وأساهم في مشاريع مبتكرة، وأبني حلولًا ذكية تصنع قيمة حقيقية بالبيانات والذكاء الاصطناعي."],
+tag:["Turning data into insights. Building solutions through technology.","أحوّل البيانات إلى رؤى، وأبني الحلول بالتقنية."],
+h_dom:["Where I’ve applied my skills","المجالات التي طبّقت فيها مهاراتي"],h_int:["Core interests","اهتماماتي الأساسية"],
 brand:["Mohamed Fathi","محمد فتحي"],n1:["Projects","المشاريع"],n2:["Experience","الخبرات"],n3:["Skills","المهارات"],n4:["Contact","التواصل"],
 h1:["I build machine learning models and make sense of data.","أبني نماذج تعلّم الآلة وأفهم البيانات."],
 lead:["Hi, I’m Mohamed Ahmed Fathi, a Computer Science graduate (AI department) from Galala University, based in Ismailia, Egypt. I’ve completed internships in AI and machine learning and built 13 projects, from disease prediction to Power BI dashboards.","أهلًا، أنا محمد أحمد فتحي، خريج علوم الحاسب (قسم الذكاء الاصطناعي) من جامعة الجلالة، ومقيم في الإسماعيلية، مصر. أنهيت تدريبات في الذكاء الاصطناعي وتعلّم الآلة، ونفّذت 13 مشروعًا، من التنبؤ بالأمراض إلى لوحات Power BI."],
@@ -124,8 +142,15 @@ sk:["Skills and education","المهارات والتعليم"],h_tech:["Technic
 certcap:["Elevvo Machine Learning Internship, certificate of achievement (August 2025).","شهادة إنجاز من تدريب تعلّم الآلة في Elevvo (أغسطس 2025)."],certpdf:["Open the PDF","افتح ملف PDF"],
 cs:["Open to internships, junior roles and freelance projects in machine learning and data analysis.","متاح لفرص التدريب والوظائف المبتدئة والمشاريع الحرة في تعلّم الآلة وتحليل البيانات."],
 copy:["© 2026 Mohamed Ahmed Fathi","© 2026 محمد أحمد فتحي"],theme:["Switch theme","تبديل المظهر"],
-title:["Mohamed Ahmed Fathi – Machine Learning & Data Analysis","محمد أحمد فتحي – تعلّم الآلة وتحليل البيانات"],
+title:["Mohamed Ahmed Fathi – AI & Machine Learning | Data Science | Data Analytics","محمد أحمد فتحي – الذكاء الاصطناعي وتعلّم الآلة وعلم البيانات"],
 certalt:["Certificate of Achievement from Elevvo for Mohamed Ahmed Fathi","شهادة إنجاز من Elevvo باسم محمد أحمد فتحي"]};
+var DOM=[[["Healthcare","الرعاية الصحية"],["Chronic kidney disease prediction and medical image classification.","التنبؤ بمرض الكلى المزمن وتصنيف الصور الطبية."]],
+[["Education","التعليم"],["Student dropout and performance prediction, and university analytics.","التنبؤ بتسرّب الطلاب وأدائهم، وتحليلات الجامعة."]],
+[["Business and e-commerce","الأعمال والتجارة الإلكترونية"],["Customer behavior, sales performance, product categories and customer segmentation.","سلوك العملاء وأداء المبيعات وفئات المنتجات وتقسيم العملاء."]],
+[["Sports analytics","التحليلات الرياضية"],["Football datasets: player performance, attributes and market values.","بيانات كرة القدم: أداء اللاعبين وسماتهم وقيمهم السوقية."]],
+[["Operations research","بحوث العمليات"],["An Integer Linear Programming model for airport taxi movements.","نموذج برمجة خطية صحيحة لحركة الطائرات على أرض المطار."]],
+[["Software development","تطوير البرمجيات"],["ATM system, book manager, pharmacy information system and system monitoring tool.","نظام صراف آلي، ومدير كتب، ونظام معلومات صيدلية، وأداة مراقبة النظام."]]];
+var INT=[["Artificial Intelligence","Machine Learning","Deep Learning","Data Science","Data Analysis","Business Intelligence","Software Development","Predictive Analytics"],["الذكاء الاصطناعي","تعلّم الآلة","التعلّم العميق","علم البيانات","تحليل البيانات","ذكاء الأعمال","تطوير البرمجيات","التحليلات التنبؤية"]];
 var K={ml:["Machine learning","تعلّم الآلة"],dl:["Deep learning","التعلّم العميق"],opt:["Optimization","التحسين"],da:["Data analysis","تحليل البيانات"],sw:["Software","برمجيات"]};
 var T=[["all",["All","الكل"]],["ml",K.ml],["da",K.da],["sw",K.sw]];
 var COL={ml:"var(--c1)",da:"var(--c3)",sw:"var(--c2)"};
@@ -172,6 +197,7 @@ function render(){
  $("exp").innerHTML=E.map(function(e){return "<li><h3>"+esc(e[0][i])+'</h3><div class="meta">'+esc(e[1][i])+"</div><ul>"+li(e[2][i].map(esc))+"</ul></li>"}).join("");
  $("c_tech").innerHTML=li(TECH.concat(TECH2[i]));$("c_soft").innerHTML=li(SOFT[i]);$("c_lang").innerHTML=li(LANG[i]);
  $("edu").innerHTML=li(EDU[i]);$("certs").innerHTML=li(CERT[i]);
+ $("dom").innerHTML=DOM.map(function(d){return "<dt>"+d[0][i]+"</dt><dd>"+d[1][i]+"</dd>"}).join("");$("ints").innerHTML=li(INT[i]);
 }
 $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b){cur=b.dataset.k;render();$("tabs").querySelector('[data-k="'+cur+'"]').focus()}});
 $("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("lang",lang)}catch(e){}render()});
